@@ -17,6 +17,7 @@ import javax.swing.table.DefaultTableModel;
 public class AdminJas extends javax.swing.JFrame {
     
     private JasService Service = new JasService();
+    private  String test;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminJas.class.getName());
 
