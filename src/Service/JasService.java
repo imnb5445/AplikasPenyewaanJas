@@ -9,6 +9,7 @@ import aplikaspenyewaanjas.Model.KatagoriItem;
 import aplikaspenyewaanjas.Model.WarnaItem;
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.List;
 
 
 /**
@@ -18,7 +19,7 @@ import java.sql.SQLException;
 public class JasService {
     private JasDOA jasDoa = new JasDOA ();
     
-    public void insertJas(KatagoriItem katagori, WarnaItem warna, String namaJas, BigDecimal hargaSewa, BigDecimal nilaiGantiRugi, String deskripsi)throws Exception{
+    public void insertJas(KatagoriItem katagori, WarnaItem warna, String namaJas, BigDecimal hargaSewa, BigDecimal nilaiGantiRugi, String deskripsi, String foto)throws Exception{
         if(namaJas == null || namaJas.trim().isEmpty()){
             // Ingat Ganti Ini Menjadi Exeption Custom
             throw new IllegalArgumentException("Nama tidak boleh kosong");
@@ -40,7 +41,7 @@ public class JasService {
         }
         
         try{
-            Jas jasBaru = new Jas(katagori, warna, namaJas.trim(), hargaSewa, nilaiGantiRugi, deskripsi);
+            Jas jasBaru = new Jas(katagori, warna, namaJas.trim(), hargaSewa, nilaiGantiRugi, deskripsi, foto);
             jasDoa.InsertItem(jasBaru);
             
             
@@ -50,6 +51,14 @@ public class JasService {
                 throw new IllegalArgumentException("Jas Sudah Ada Di Database.");
             }
             throw new Exception("Database error: " + e.getMessage());
+        }
+    }
+    
+    public List<Jas> getAllJas() throws Exception{
+        try{
+            return jasDoa.GetAllJas();
+        }catch(SQLException e){
+            throw new Exception("Jas Tidak Bisa Di Load: " + e.getMessage());
         }
     }
 }

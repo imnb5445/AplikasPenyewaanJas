@@ -17,9 +17,10 @@ public class Jas {
     private BigDecimal harga_per_hari;
     private BigDecimal nilai_ganti_rugi;
     private String deskripsi;
+    private String foto;
     
     
-    public Jas(int id, KatagoriItem katagori, WarnaItem warna, String nama, BigDecimal harga_sewa, BigDecimal nilai_ganti_rugi, String deskripsi){
+    public Jas(int id, KatagoriItem katagori, WarnaItem warna, String nama, BigDecimal harga_sewa, BigDecimal nilai_ganti_rugi, String deskripsi, String foto){
         this.item_id = id;
         this.katagori = katagori;
         this.warna = warna;
@@ -27,16 +28,18 @@ public class Jas {
         this.harga_per_hari = harga_sewa;
         this.nilai_ganti_rugi = nilai_ganti_rugi;
         this.deskripsi = deskripsi;
+        this.foto = foto;
               
     }
     
-    public Jas(KatagoriItem katagori, WarnaItem warna, String nama, BigDecimal harga_sewa, BigDecimal nilai_ganti_rugi, String deskripsi){
+    public Jas(KatagoriItem katagori, WarnaItem warna, String nama, BigDecimal harga_sewa, BigDecimal nilai_ganti_rugi, String deskripsi, String foto){
         this.katagori = katagori;
         this.warna = warna;
         this.nama = nama;
         this.harga_per_hari = harga_sewa;
         this.nilai_ganti_rugi = nilai_ganti_rugi;
         this.deskripsi = deskripsi;
+        this.foto = foto;
     }
     
     public int getId(){
@@ -65,5 +68,9 @@ public class Jas {
     
     public WarnaItem getWarna(){
         return warna;
+    }
+    
+    public String getFoto(){
+        return foto;
     }
 }
