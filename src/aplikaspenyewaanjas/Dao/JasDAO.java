@@ -2,7 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package aplikaspenyewaanjas.Doa;
+package aplikaspenyewaanjas.Dao;
+import aplikaspenyewaanjas.Dao.DatabaseKoneksi;
 import aplikaspenyewaanjas.Model.Jas;
 import aplikaspenyewaanjas.Model.KatagoriItem;
 import aplikaspenyewaanjas.Model.WarnaItem;
@@ -21,7 +22,7 @@ import java.sql.ResultSet;
  *
  * @author iwaya
  */
-public class JasDOA {
+public class JasDAO {
    
     private Jas item;
     

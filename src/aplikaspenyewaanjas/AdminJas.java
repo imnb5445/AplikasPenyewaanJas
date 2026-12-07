@@ -4,11 +4,19 @@
  */
 package aplikaspenyewaanjas;
 
+import aplikaspenyewaanjas.Model.Jas;
+import aplikaspenyewaanjas.service.JasService;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author iwaya
  */
 public class AdminJas extends javax.swing.JFrame {
+    
+    private JasService Service = new JasService();
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(AdminJas.class.getName());
 
@@ -29,7 +37,7 @@ public class AdminJas extends javax.swing.JFrame {
     private void initComponents() {
 
         jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
+        TableJas = new javax.swing.JTable();
         jButton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
@@ -40,7 +48,7 @@ public class AdminJas extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+        TableJas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -51,7 +59,7 @@ public class AdminJas extends javax.swing.JFrame {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        jScrollPane1.setViewportView(jTable1);
+        jScrollPane1.setViewportView(TableJas);
 
         jButton1.setText("jButton1");
 
@@ -138,8 +146,55 @@ public class AdminJas extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new AdminJas().setVisible(true));
     }
+    
+    private void loadData(){
+        String[] columns = {
+            "ID Produk",
+            "Nama Jas",
+            "Kategori",
+            "Warna",
+            "Harga / Hari",
+            "Nilai Ganti Rugi",
+            "Deskripsi",
+            "Foto"
+        };
+        
+        DefaultTableModel model = new DefaultTableModel(columns, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; // Prevents double-click editing in the UI
+            }
+        };
+        
+        try{
+           List<Jas> jasList = Service.getJas();    
+           
+           for (Jas j : jasList) {
+            model.addRow(new Object[]{
+                j.getId(),
+                j.getNama(),
+                j.getKatagori().getKatagori(),
+                j.getWarna().getWarna(),
+                j.getHarga(),
+                j.getNilaiGantiRugi(),
+                j.getDeskripsi(),
+                j.getFoto()
+            });
+        }
+
+        TableJas.setModel(model);
+        }catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Error loading table: " + ex.getMessage(), 
+                    "Database Error", JOptionPane.ERROR_MESSAGE);
+        }
+        
+        
+
+
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTable TableJas;
     private javax.swing.JButton jButton1;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
@@ -147,7 +202,6 @@ public class AdminJas extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }

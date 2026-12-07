@@ -10,6 +10,8 @@ package aplikaspenyewaanjas.Model;
  * @author iwaya
  */
 public class StokVarian {
+    private Jas jas;
+    
     public StokVarian(){
         
     }

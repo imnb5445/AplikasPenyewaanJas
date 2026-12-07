@@ -2,8 +2,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package Service;
-import aplikaspenyewaanjas.Doa.JasDOA;
+package aplikaspenyewaanjas.service;
+import aplikaspenyewaanjas.Dao.JasDAO;
 import aplikaspenyewaanjas.Model.Jas;
 import aplikaspenyewaanjas.Model.KatagoriItem;
 import aplikaspenyewaanjas.Model.WarnaItem;
@@ -17,7 +17,7 @@ import java.util.List;
  * @author iwaya
  */
 public class JasService {
-    private JasDOA jasDoa = new JasDOA ();
+    private JasDAO jasDoa = new JasDAO ();
     
     public void insertJas(KatagoriItem katagori, WarnaItem warna, String namaJas, BigDecimal hargaSewa, BigDecimal nilaiGantiRugi, String deskripsi, String foto)throws Exception{
         if(namaJas == null || namaJas.trim().isEmpty()){
@@ -54,7 +54,7 @@ public class JasService {
         }
     }
     
-    public List<Jas> getAllJas() throws Exception{
+    public List<Jas> getJas() throws Exception{
         try{
             return jasDoa.GetAllJas();
         }catch(SQLException e){
