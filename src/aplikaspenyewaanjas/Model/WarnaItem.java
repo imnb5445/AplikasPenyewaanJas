@@ -28,4 +28,9 @@ public class WarnaItem {
     public String getWarna(){
         return nama_warna;
     }
+    
+    @Override
+    public String toString() {
+        return this.nama_warna; 
+    }
 }

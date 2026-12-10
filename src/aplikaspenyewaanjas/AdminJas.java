@@ -26,6 +26,7 @@ public class AdminJas extends javax.swing.JFrame {
      */
     public AdminJas() {
         initComponents();
+        loadData();
     }
 
     /**
@@ -39,7 +40,7 @@ public class AdminJas extends javax.swing.JFrame {
 
         jScrollPane1 = new javax.swing.JScrollPane();
         TableJas = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
+        TambahBtn = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jComboBox1 = new javax.swing.JComboBox<>();
         jLabel2 = new javax.swing.JLabel();
@@ -62,7 +63,12 @@ public class AdminJas extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(TableJas);
 
-        jButton1.setText("jButton1");
+        TambahBtn.setText("Tambah");
+        TambahBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TambahBtnActionPerformed(evt);
+            }
+        });
 
         jLabel1.setText("jLabel1");
 
@@ -86,7 +92,7 @@ public class AdminJas extends javax.swing.JFrame {
                     .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                        .addComponent(jButton1)
+                        .addComponent(TambahBtn)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -114,7 +120,7 @@ public class AdminJas extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 67, Short.MAX_VALUE)
-                .addComponent(jButton1)
+                .addComponent(TambahBtn)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
@@ -122,6 +128,16 @@ public class AdminJas extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void TambahBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TambahBtnActionPerformed
+     
+        JasInputForm tambahForm = new JasInputForm(this, true);
+        tambahForm.setVisible(true);
+
+        if (tambahForm.isSaved()) {
+            loadData();
+        }
+    }//GEN-LAST:event_TambahBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -196,7 +212,7 @@ public class AdminJas extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTable TableJas;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton TambahBtn;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;

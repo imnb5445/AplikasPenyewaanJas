@@ -5,7 +5,7 @@
 package aplikaspenyewaanjas.service;
 import aplikaspenyewaanjas.Dao.JasDAO;
 import aplikaspenyewaanjas.Model.Jas;
-import aplikaspenyewaanjas.Model.KatagoriItem;
+import aplikaspenyewaanjas.Model.KategoriItem;
 import aplikaspenyewaanjas.Model.WarnaItem;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -19,7 +19,7 @@ import java.util.List;
 public class JasService {
     private JasDAO jasDoa = new JasDAO ();
     
-    public void insertJas(KatagoriItem katagori, WarnaItem warna, String namaJas, BigDecimal hargaSewa, BigDecimal nilaiGantiRugi, String deskripsi, String foto)throws Exception{
+    public void insertJas(KategoriItem katagori, WarnaItem warna, String namaJas, BigDecimal hargaSewa, BigDecimal nilaiGantiRugi, String deskripsi, String foto)throws Exception{
         if(namaJas == null || namaJas.trim().isEmpty()){
             // Ingat Ganti Ini Menjadi Exeption Custom
             throw new IllegalArgumentException("Nama tidak boleh kosong");

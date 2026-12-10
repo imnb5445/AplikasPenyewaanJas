@@ -16,18 +16,11 @@ import java.sql.SQLException;
 public class DatabaseKoneksi {
     private static Connection koneksi; 
     
-    public static Connection getKoneksi() { 
-        if (koneksi == null) { 
-            try { 
-                String url = "jdbc:mysql://localhost:3306/db_penyewaan_jas"; 
-                String user = "root"; 
-                String password = ""; 
-                DriverManager.registerDriver(new 
-                com.mysql.jdbc.Driver()); koneksi = DriverManager.getConnection(url, user, password); 
-            } catch (SQLException t) { 
-                System.out.println("Error Membuat Koneksi"); 
-            } 
-        } 
-        return koneksi; 
+    private static final String URL = "jdbc:mysql://localhost:3306/db_penyewaan_jas";
+    private static final String USER = "root";
+    private static final String PASSWORD = "";
+
+    public static Connection getKoneksi() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }
