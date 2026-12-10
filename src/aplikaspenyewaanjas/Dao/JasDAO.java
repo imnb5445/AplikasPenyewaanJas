@@ -76,4 +76,51 @@ public class JasDAO {
         }
         return jasList;
     }
+    public void updateItem(Jas item)throws SQLException{
+        Jas itemJas = item;
+        KategoriItem katagori = item.getKatagori();
+        WarnaItem warna = item.getWarna();
+        
+        String sql = "UPDATE tb_produk_jas SET "
+            + "nama_jas = ?, "
+            + "id_kategori = ?, "
+            + "harga_per_hari = ?, "
+            + "nilai_ganti_rugi = ?, "
+            + "deskripsi = ?, "
+            + "id_warna = ?, "
+            + "foto_jas = ? "
+            + "WHERE id_produk = ?";
+
+            try (Connection conn = DatabaseKoneksi.getKoneksi();
+             PreparedStatement updateJas = conn.prepareStatement(sql)) {
+
+            updateJas.setString(1, item.getNama());
+            updateJas.setInt(2, katagori.getId());
+            updateJas.setBigDecimal(3, item.getHarga());
+            updateJas.setBigDecimal(4, item.getNilaiGantiRugi());
+            updateJas.setString(5, item.getDeskripsi());
+            updateJas.setInt(6, warna.getId());
+            updateJas.setString(7, item.getFoto());
+            updateJas.setInt(8, item.getId()); // Menentukan baris mana yang di-update
+
+            updateJas.executeUpdate();
+        }
+    
+        
+    
+    }
+    
+    public void deleteItem(int id)throws SQLException{
+        int produk_id = id;
+   
+        String sql = "DELETE FROM tb_produk_jas "
+            + "WHERE id_produk = ?";
+        
+        try (Connection conn = DatabaseKoneksi.getKoneksi();
+             PreparedStatement updateJas = conn.prepareStatement(sql)) {
+
+            updateJas.setInt(1, produk_id); // Menentukan baris mana yang di-update
+            updateJas.executeUpdate();
+        }
+    }
 }
