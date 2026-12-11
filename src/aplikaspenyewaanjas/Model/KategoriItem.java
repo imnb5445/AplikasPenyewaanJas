@@ -28,4 +28,9 @@ public class KategoriItem {
     public String getKatagori(){
         return katagori;
     }
+    
+    @Override
+    public String toString() {
+        return this.katagori; 
+    }
 }
