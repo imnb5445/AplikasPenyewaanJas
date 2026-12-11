@@ -5,7 +5,7 @@
 package aplikaspenyewaanjas.Dao;
 import aplikaspenyewaanjas.Dao.DatabaseKoneksi;
 import aplikaspenyewaanjas.Model.Jas;
-import aplikaspenyewaanjas.Model.KatagoriItem;
+import aplikaspenyewaanjas.Model.KategoriItem;
 import aplikaspenyewaanjas.Model.WarnaItem;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -28,7 +28,7 @@ public class JasDAO {
     
     public void InsertItem(Jas item)throws SQLException{
         Jas itemJas = item;
-        KatagoriItem katagori = item.getKatagori();
+        KategoriItem katagori = item.getKatagori();
         WarnaItem warna = item.getWarna();
         
         String sql ="INSERT INTO tb_produk_jas (nama_jas, id_kategori, harga_per_hari, nilai_ganti_rugi, deskripsi, id_warna, foto_jas) VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -61,7 +61,7 @@ public class JasDAO {
                 String deskripsi = rs.getString("deskripsi");
                 BigDecimal harga_sewa = rs.getBigDecimal("harga_per_hari");
                 BigDecimal nilai_ganti_rugi = rs.getBigDecimal("nilai_ganti_rugi");
-                KatagoriItem katagori = new KatagoriItem(rs.getInt("id_kategori"), rs.getString("kategori"));
+                KategoriItem katagori = new KategoriItem(rs.getInt("id_kategori"), rs.getString("kategori"));
                 WarnaItem warna = new WarnaItem(rs.getInt("id_warna"), rs.getString("warna_jas"));
 
 

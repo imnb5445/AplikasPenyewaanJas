@@ -8,15 +8,15 @@ package aplikaspenyewaanjas.Model;
  *
  * @author iwaya
  */
-public class KatagoriItem {
+public class KategoriItem {
     private int id;
     private String katagori;
     
-    public KatagoriItem(String katagori) {
+    public KategoriItem(String katagori) {
         this.katagori = katagori;
     }
     
-    public KatagoriItem(int id, String katagori) {
+    public KategoriItem(int id, String katagori) {
         this.id = id;
         this.katagori = katagori;
     }

@@ -11,7 +11,7 @@ import java.math.BigDecimal;
  */
 public class Jas {
     private int item_id;
-    private KatagoriItem katagori;
+    private KategoriItem katagori;
     private WarnaItem warna;
     private String nama;
     private BigDecimal harga_per_hari;
@@ -20,7 +20,7 @@ public class Jas {
     private String foto;
     
     
-    public Jas(int id, KatagoriItem katagori, WarnaItem warna, String nama, BigDecimal harga_sewa, BigDecimal nilai_ganti_rugi, String deskripsi, String foto){
+    public Jas(int id, KategoriItem katagori, WarnaItem warna, String nama, BigDecimal harga_sewa, BigDecimal nilai_ganti_rugi, String deskripsi, String foto){
         this.item_id = id;
         this.katagori = katagori;
         this.warna = warna;
@@ -32,7 +32,7 @@ public class Jas {
               
     }
     
-    public Jas(KatagoriItem katagori, WarnaItem warna, String nama, BigDecimal harga_sewa, BigDecimal nilai_ganti_rugi, String deskripsi, String foto){
+    public Jas(KategoriItem katagori, WarnaItem warna, String nama, BigDecimal harga_sewa, BigDecimal nilai_ganti_rugi, String deskripsi, String foto){
         this.katagori = katagori;
         this.warna = warna;
         this.nama = nama;
@@ -62,7 +62,7 @@ public class Jas {
         return deskripsi;
     }
     
-    public KatagoriItem getKatagori(){
+    public KategoriItem getKatagori(){
         return katagori;
     }
     
