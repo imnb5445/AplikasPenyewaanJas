@@ -23,6 +23,28 @@ import java.util.List;
  * @author iwaya
  */
 public class StokVarianDAO {
+    
+    public void UpdateVarian(StokVarian varianJas)throws SQLException{
+        StokVarian varian = varianJas;
+        StatusKondisi status = varian.getStatus();
+        Ukuran ukuran = varian.getUkuran();
+        Jas itemJas = varian.getJas();
+        
+        String sql ="UPDATE `tb_stok_varian` "
+                + "SET `id_produk_jas`= ?,`id_ukuran`= ?,`id_status_kondisi`= ?,`img_varian`= ? "
+                + "WHERE id_varian = ?;";
+        try(Connection conn = DatabaseKoneksi.getKoneksi();
+        PreparedStatement InsertJas = conn.prepareStatement(sql);){
+            InsertJas.setInt(1, itemJas.getId());
+            InsertJas.setInt(2, ukuran.getId());
+            InsertJas.setInt(3, status.getId());
+            InsertJas.setString(4, varian.getFoto());
+            InsertJas.setInt(5, varian.getIdStok());
+            
+            InsertJas.executeUpdate();
+        }
+    }
+    
     public void InsertVarian(StokVarian varianJas)throws SQLException{
         StokVarian varianBaru = varianJas;
         StatusKondisi status = varianBaru.getStatus();
@@ -110,6 +132,20 @@ public class StokVarianDAO {
         }
     }
     return list;
-}
+    }
+    
+    public void deleteVarian(int id)throws SQLException{
+        int varian_id = id;
+   
+        String sql = "DELETE FROM tb_stok_varian "
+            + "WHERE id_produk_jas = ?";
+        
+        try (Connection conn = DatabaseKoneksi.getKoneksi();
+             PreparedStatement updateVarian = conn.prepareStatement(sql)) {
+
+            updateVarian.setInt(1, varian_id); // Menentukan baris mana yang di-update
+            updateVarian.executeUpdate();
+        }
+    }
 
 }

@@ -25,6 +25,10 @@ public class JasService {
             throw new IllegalArgumentException("Nama tidak boleh kosong");
         }
         
+        if(katagori == null || warna == null){
+            throw new IllegalArgumentException("Kategori dan warna tidak boleh kosong");
+        }
+        
         if(hargaSewa == null || hargaSewa.compareTo(BigDecimal.ZERO) < 0){
             // Ingat Ganti Ini Menjadi Exeption Custom
             throw new IllegalArgumentException("Harga Per Sewa tidak boleh kosong atau kurang dari 0");
@@ -58,6 +62,10 @@ public class JasService {
         if(namaJas == null || namaJas.trim().isEmpty()){
             // Ingat Ganti Ini Menjadi Exeption Custom
             throw new IllegalArgumentException("Nama tidak boleh kosong");
+        }
+        
+        if(katagori == null || warna == null){
+            throw new IllegalArgumentException("Kategori dan warna tidak boleh kosong");
         }
         
         if(hargaSewa == null || hargaSewa.compareTo(BigDecimal.ZERO) < 0){
