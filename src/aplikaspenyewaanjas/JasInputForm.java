@@ -5,6 +5,7 @@
 package aplikaspenyewaanjas;
 import aplikaspenyewaanjas.Model.KategoriItem;
 import aplikaspenyewaanjas.Model.WarnaItem;
+import aplikaspenyewaanjas.Dao.WarnaItemDAO;
 import aplikaspenyewaanjas.service.JasService;
 import java.io.File;
 import java.io.IOException;
@@ -63,30 +64,25 @@ public class JasInputForm extends javax.swing.JDialog {
     }
     
     private void loadDropdowns() {
-        KategoriItem[] tempKata = {
-            new KategoriItem(1, "Wedding"),
-            new KategoriItem(2, "Formal")
-        };
-        
-        WarnaItem[] tempWarna = {
-            new WarnaItem(1, "Kuning"),
-            new WarnaItem(1, "Biru")
-        };
-                
-        try {
-            KategoriBox.removeAllItems();
-            for (KategoriItem k : tempKata) {
-                KategoriBox.addItem(k);
-            }
+    KategoriItem[] tempKata = {
+        new KategoriItem(1, "Wedding"),
+        new KategoriItem(2, "Formal")
+    };
 
-            WarnaBox.removeAllItems();
-            for (WarnaItem w : tempWarna) {
-                WarnaBox.addItem(w);
-            }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Gagal memuat dropdown: " + ex.getMessage());
+    try {
+        KategoriBox.removeAllItems();
+        for (KategoriItem k : tempKata) {
+            KategoriBox.addItem(k);
         }
+
+        WarnaBox.removeAllItems();
+        for (WarnaItem w : new WarnaItemDAO().getAllWarna()) {
+            WarnaBox.addItem(w);
+        }
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, "Gagal memuat dropdown: " + ex.getMessage());
     }
+}
     
 
     
