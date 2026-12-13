@@ -278,7 +278,7 @@ public class JasInputForm extends javax.swing.JDialog {
             String nama = NamaJasTxt.getText().trim();
             KategoriItem kategori = (KategoriItem) KategoriBox.getSelectedItem();
             WarnaItem warna = (WarnaItem) WarnaBox.getSelectedItem();
-            BigDecimal harga = new BigDecimal(gantiRugiNum.toString());
+            BigDecimal harga = new BigDecimal(hargaNum.toString());
             BigDecimal gantiRugi = new BigDecimal(gantiRugiNum.toString());
             String deskripsi = DeskripsiTxt.getText().trim();
 

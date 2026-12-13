@@ -73,4 +73,9 @@ public class Jas {
     public String getFoto(){
         return foto;
     }
+    
+    @Override
+    public String toString() {
+        return this.nama; 
+    }
 }
