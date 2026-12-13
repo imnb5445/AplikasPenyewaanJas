@@ -114,13 +114,13 @@ public class StokVarianDAO {
                     rs.getString("ukuran")
             );
             StatusKondisi status = new StatusKondisi(
-                    rs.getInt("id_status"),
-                    rs.getString("status_kondisi")
+                    rs.getInt("id_kondisi_varian"),
+                    rs.getString("kondisi")
             );
 
             // 4. Combine everything into StokVarianJas
             StokVarian stok = new StokVarian(
-                    rs.getInt("id_stok"),
+                    rs.getInt("id_varian"),
                     jas,
                     ukuran,
                     status,

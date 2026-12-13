@@ -55,5 +55,10 @@ public class StokVarian {
     public String getKodeBarang() {
         return kodeBarang; 
     }
+    
+    @Override
+    public String toString() {
+        return this.kodeBarang; 
+    }
 }
 

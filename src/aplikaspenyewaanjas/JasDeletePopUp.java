@@ -28,6 +28,7 @@ public class JasDeletePopUp extends javax.swing.JDialog {
     public JasDeletePopUp(java.awt.Frame parent, boolean modal, Jas jas) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(parent);
         jasToDelete = jas;
         
         

@@ -30,6 +30,7 @@ public class VarianDeletePopUp extends javax.swing.JDialog {
     public VarianDeletePopUp(java.awt.Frame parent, boolean modal, StokVarian varian) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(parent);
         varianToDelete = varian;
         
         

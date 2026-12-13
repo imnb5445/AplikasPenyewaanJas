@@ -79,7 +79,7 @@ public class StokVarianService {
         }
         
         try{
-            StokVarian varianBaru = new StokVarian(jas, ukuran, status, fotoUrl, kodeProduk);
+            StokVarian varianBaru = new StokVarian(id, jas, ukuran, status, fotoUrl, kodeProduk);
             varianDao.UpdateVarian(varianBaru);
             
             

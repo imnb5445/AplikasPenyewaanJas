@@ -30,6 +30,8 @@ public class AdminJas extends javax.swing.JFrame {
     public AdminJas() {
         initComponents();
         loadData();
+        setLocationRelativeTo(null);
+        TableJasBtn.setEnabled(false);
     }
 
     /**
@@ -46,6 +48,9 @@ public class AdminJas extends javax.swing.JFrame {
         TambahBtn = new javax.swing.JButton();
         EditBtn = new javax.swing.JButton();
         DeleteBtn = new javax.swing.JButton();
+        SideBarPnl = new javax.swing.JPanel();
+        TableVarianBtn = new javax.swing.JButton();
+        TableJasBtn = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -83,23 +88,55 @@ public class AdminJas extends javax.swing.JFrame {
             }
         });
 
+        SideBarPnl.setBackground(new java.awt.Color(153, 153, 153));
+
+        TableVarianBtn.setText("Varian");
+        TableVarianBtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                TableVarianBtnActionPerformed(evt);
+            }
+        });
+
+        TableJasBtn.setText("Jas");
+
+        javax.swing.GroupLayout SideBarPnlLayout = new javax.swing.GroupLayout(SideBarPnl);
+        SideBarPnl.setLayout(SideBarPnlLayout);
+        SideBarPnlLayout.setHorizontalGroup(
+            SideBarPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SideBarPnlLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(SideBarPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(TableJasBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 140, Short.MAX_VALUE)
+                    .addComponent(TableVarianBtn, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        SideBarPnlLayout.setVerticalGroup(
+            SideBarPnlLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(SideBarPnlLayout.createSequentialGroup()
+                .addGap(116, 116, 116)
+                .addComponent(TableJasBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(TableVarianBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(SideBarPnl, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addContainerGap(101, Short.MAX_VALUE)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 645, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(DeleteBtn)
                         .addGap(18, 18, 18)
                         .addComponent(EditBtn)
                         .addGap(18, 18, 18)
-                        .addComponent(TambahBtn)))
-                .addGap(52, 52, 52))
+                        .addComponent(TambahBtn))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 633, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(798, 798, 798))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -111,7 +148,8 @@ public class AdminJas extends javax.swing.JFrame {
                     .addComponent(DeleteBtn))
                 .addGap(24, 24, 24)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(102, Short.MAX_VALUE))
+                .addContainerGap(174, Short.MAX_VALUE))
+            .addComponent(SideBarPnl, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -162,6 +200,12 @@ public class AdminJas extends javax.swing.JFrame {
             loadData();
         }
     }//GEN-LAST:event_DeleteBtnActionPerformed
+
+    private void TableVarianBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TableVarianBtnActionPerformed
+        AdminVarian varianFrame = new AdminVarian();
+        varianFrame.setVisible(true);
+        this.dispose(); // Closes MainFrame so windows don't pile up
+    }//GEN-LAST:event_TableVarianBtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -237,7 +281,10 @@ public class AdminJas extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton DeleteBtn;
     private javax.swing.JButton EditBtn;
+    private javax.swing.JPanel SideBarPnl;
     private javax.swing.JTable TableJas;
+    private javax.swing.JButton TableJasBtn;
+    private javax.swing.JButton TableVarianBtn;
     private javax.swing.JButton TambahBtn;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables

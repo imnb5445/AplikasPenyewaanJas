@@ -42,6 +42,11 @@ public class VarianUpdateForm extends javax.swing.JDialog {
         initComponents();
         setLocationRelativeTo(parent);
         loadDropdowns();
+        
+        if (varian != null) {
+        this.varianToEdit = varian;
+        isiFormDariData();
+        }
     }
     
     private void isiFormDariData() {
