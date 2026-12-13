@@ -51,6 +51,7 @@ public class AdminJas extends javax.swing.JFrame {
         SideBarPnl = new javax.swing.JPanel();
         TableVarianBtn = new javax.swing.JButton();
         TableJasBtn = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -120,6 +121,13 @@ public class AdminJas extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        jButton1.setText("Kelola Warna");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -130,6 +138,8 @@ public class AdminJas extends javax.swing.JFrame {
                 .addGap(18, 18, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
+                        .addComponent(jButton1)
+                        .addGap(18, 18, 18)
                         .addComponent(DeleteBtn)
                         .addGap(18, 18, 18)
                         .addComponent(EditBtn)
@@ -145,7 +155,8 @@ public class AdminJas extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(TambahBtn)
                     .addComponent(EditBtn)
-                    .addComponent(DeleteBtn))
+                    .addComponent(DeleteBtn)
+                    .addComponent(jButton1))
                 .addGap(24, 24, 24)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 219, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(174, Short.MAX_VALUE))
@@ -206,6 +217,10 @@ public class AdminJas extends javax.swing.JFrame {
         varianFrame.setVisible(true);
         this.dispose(); // Closes MainFrame so windows don't pile up
     }//GEN-LAST:event_TableVarianBtnActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        new WarnaForm().setVisible(true);
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -286,6 +301,7 @@ public class AdminJas extends javax.swing.JFrame {
     private javax.swing.JButton TableJasBtn;
     private javax.swing.JButton TableVarianBtn;
     private javax.swing.JButton TambahBtn;
+    private javax.swing.JButton jButton1;
     private javax.swing.JScrollPane jScrollPane1;
     // End of variables declaration//GEN-END:variables
 }
