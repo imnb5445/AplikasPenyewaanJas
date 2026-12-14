@@ -4,6 +4,7 @@
  */
 package aplikaspenyewaanjas;
 import aplikaspenyewaanjas.Model.KategoriItem;
+import aplikaspenyewaanjas.Dao.KategoriItemDao;
 import aplikaspenyewaanjas.Model.WarnaItem;
 import aplikaspenyewaanjas.Dao.WarnaItemDAO;
 import aplikaspenyewaanjas.service.JasService;
@@ -63,15 +64,10 @@ public class JasInputForm extends javax.swing.JDialog {
         return isSaved;
     }
     
-    private void loadDropdowns() {
-    KategoriItem[] tempKata = {
-        new KategoriItem(1, "Wedding"),
-        new KategoriItem(2, "Formal")
-    };
-
+   private void loadDropdowns() {
     try {
         KategoriBox.removeAllItems();
-        for (KategoriItem k : tempKata) {
+        for (KategoriItem k : new KategoriItemDao().getAllKategori()) {
             KategoriBox.addItem(k);
         }
 
